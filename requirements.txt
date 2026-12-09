@@ -1,0 +1,5 @@
+numpy
+pandas
+matplotlib
+scikit-learn
+kagglehub   # optional, only to download the dataset
