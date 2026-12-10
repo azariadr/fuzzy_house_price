@@ -34,6 +34,3 @@ Findings
 1. `pip install -r requirements.txt`
 2. Put `train.csv` next to the notebook (or configure Kaggle credentials via environment variables, never in the notebook).
 3. Run all cells (about a minute).
-
-## Credit
-Started as a team project for the Fuzzy Logic course (ITS Surabaya, 2022) by Vira Varicha Rahmatya, Azaria Dhea Rismaya, Za'imatul 'Arifah and Ahmad Hisbu Zakiyudin. This version is an independent rebuild.
