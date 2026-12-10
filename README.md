@@ -12,7 +12,23 @@ Dataset: [Housing Prices Dataset on Kaggle](https://www.kaggle.com/datasets/alph
 5. A single evaluation on a held-out test set, plus the learned rule table, membership-function plots, control surfaces and a worked example of one prediction.
 
 ## Results
-Run the notebook; the last cell prints the test-set table as Markdown and saves `results_test.csv` and `results_cv.csv`. Paste the table here.
+Feature set: `LotArea`, `GrLivArea`, `OverallQual`. Held-out test set (292 houses), models tuned with 5-fold cross-validation on the training set only.
+
+| Model | RMSE | MAE | R2 |
+|---|---|---|---|
+| Mean baseline | 87,619 | 62,576 | -0.001 |
+| Linear regression | 43,501 | 27,635 | 0.753 |
+| Random forest (tuned) | 38,494 | 24,515 | 0.807 |
+| Mamdani (tuned) | 49,713 | 28,889 | 0.678 |
+| Sugeno-0 (tuned) | 51,767 | 29,323 | 0.651 |
+| Sugeno-1 (tuned) | 38,685 | 23,842 | 0.805 |
+
+Findings
+- **Feature choice mattered most.** Swapping `Facilities` for `OverallQual` raised cross-validated R2 from 0.52 to 0.76 for Sugeno-1 and from 0.48 to 0.71 for linear regression.
+- **First-order Sugeno matches a tuned random forest** (R2 0.805 vs 0.807, and a slightly lower MAE) while staying a readable rule base with smooth control surfaces. The difference between them is within cross-validation noise.
+- **Mamdani needs centre-average defuzzification.** With centroid defuzzification, the wide outer price terms pull outputs towards a floor and ceiling (cross-validated R2 below zero). Centre-average lifts it to 0.63 (before tuning).
+- **Data-driven (quantile) membership functions beat equal-width ones**, most clearly for Mamdani (0.16 to 0.63) and Sugeno-0 (0.37 to 0.68).
+- **Limitations.** All models under-predict the few houses above about 400k. Mamdani cannot predict above the representative value of its top price term. Results come from one test split of 292 houses.
 
 ## Run
 1. `pip install -r requirements.txt`
